@@ -1,3 +1,4 @@
 node_modules
 .vscode
 .env
+smart-deals-firebase-admin-key.json
