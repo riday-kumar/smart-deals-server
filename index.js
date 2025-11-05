@@ -41,16 +41,16 @@ const verifyFireBaseToken = async (req, res, next) => {
   try {
     const userInfo = await admin.auth().verifyIdToken(token);
     req.token_email = userInfo.email; // verified email want to get in the route handler
-    console.log("after token velidation", userInfo);
+    // console.log("after token velidation", userInfo);
     next();
   } catch {
-    console.log("invalid token");
+    // console.log("invalid token");
     return res.status(401).send({ message: "Unauthorized access" });
   }
 };
 
 const verifyJWTToken = (req, res, next) => {
-  console.log(req.headers);
+  // console.log(req.headers);
 
   const authorization = req.headers.authorization;
   if (!authorization) {
@@ -193,8 +193,8 @@ async function run() {
 
     // bids related apis
 
-    // here using JWT token middleware
-    app.get("/bids", verifyJWTToken, async (req, res) => {
+    // here using JWT token middleware / verifyJWTToken diyeo korte paari
+    app.get("/bids", verifyFireBaseToken, async (req, res) => {
       const email = req.query.email;
       const query = {};
       if (email) {
@@ -268,12 +268,12 @@ async function run() {
     });
 
     await client.db("admin").command({ ping: 1 });
-    console.log("You successfully connected to MongoDB!");
+    // console.log("You successfully connected to MongoDB!");
   } finally {
   }
 }
 run().catch(console.dir);
 
 app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+  // console.log(`Server is running on port ${port}`);
 });
