@@ -8,7 +8,12 @@ const app = express();
 const admin = require("firebase-admin");
 const port = process.env.PORT || 5000;
 
-const serviceAccount = require("./smart-deals-firebase-admin-key.json");
+// index.js
+const decoded = Buffer.from(
+  process.env.FIREBASE_SERVICE_KEY,
+  "base64"
+).toString("utf8");
+const serviceAccount = JSON.parse(decoded);
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
@@ -89,8 +94,6 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    await client.connect();
-
     const database = client.db("smart_db");
     const productsCollection = database.collection("products");
     const bidsCollection = database.collection("bids");
@@ -267,7 +270,7 @@ async function run() {
       res.send(result);
     });
 
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     // console.log("You successfully connected to MongoDB!");
   } finally {
   }
